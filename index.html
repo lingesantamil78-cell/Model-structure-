@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Campus Attendance</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="w" id="app"></div>
+
+<div id="sc">
+  <div class="in">
+    <h2 id="sct">Scan ID card</h2>
+    <video id="vid" playsinline muted></video>
+    <p class="m" id="scm">Opening camera…</p>
+    <button style="width:100%;margin-bottom:8px" onclick="document.getElementById('ph').click()">📷 Use phone’s camera app</button>
+    <input id="man" placeholder="Or type the ID number" autocapitalize="characters">
+    <button class="g" onclick="manual()" style="width:100%;margin-bottom:8px">Mark with ID number</button>
+    <button class="l" onclick="stopScan()" style="width:100%">Close scanner</button>
+  </div>
+</div>
+
+<canvas id="cv" class="hide"></canvas>
+<input type="file" id="ph" accept="image/*" capture="environment" class="hide" onchange="photo(this)">
+
+<script src="script.js"></script>
+</body>
+</html>
